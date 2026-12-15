@@ -409,7 +409,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let errorDetail = '';
 
     if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-      errorDetail = 'Web3Forms access key is not configured yet. Please add your Web3Forms key for bookerangi@proton.me in .env.local or index.html, or email bookerangi@proton.me directly.';
+      errorDetail = 'Web3Forms access key is not configured yet. Please add your Web3Forms key for bookemilyfoxx@proton.me in .env.local or index.html, or email bookemilyfoxx@proton.me directly.';
     } else {
       try {
         const response = await fetch(form.action, {
@@ -424,10 +424,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (response.ok && data.success) {
           delivered = true;
         } else {
-          errorDetail = data.message || 'Unable to submit right now. Please email bookerangi@proton.me directly.';
+          errorDetail = data.message || 'Unable to submit right now. Please email bookemilyfoxx@proton.me directly.';
         }
       } catch {
-        errorDetail = 'Network error while transmitting reservation. Please email bookerangi@proton.me directly.';
+        errorDetail = 'Network error while transmitting reservation. Please email bookemilyfoxx@proton.me directly.';
       }
     }
 
@@ -466,10 +466,10 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="status-check-circle">✓</div>
         <div class="status-header-row">Confidential Reservation Transmitted!</div>
         <p class="status-desc-text">
-          Thank you, <strong>${guestName}</strong>. Your inquiry for <strong>${chosenRate}</strong> has been sent to <a href="mailto:bookerangi@proton.me" style="color:var(--rose-light);text-decoration:underline;">bookerangi@proton.me</a>.
+          Thank you, <strong>${guestName}</strong>. Your inquiry for <strong>${chosenRate}</strong> has been sent to <a href="mailto:bookemilyfoxx@proton.me" style="color:var(--rose-light);text-decoration:underline;">bookemilyfoxx@proton.me</a>.
         </p>
         <div class="status-footer-note">
-          Direct Concierge: <a href="mailto:bookerangi@proton.me" style="color:var(--rose-light);">bookerangi@proton.me</a> • Salt Lake, Utah
+          Direct Concierge: <a href="mailto:bookemilyfoxx@proton.me" style="color:var(--rose-light);">bookemilyfoxx@proton.me</a> • Salt Lake, Utah
         </div>
       </div>
     `;
