@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Emily Foxx — Salt Lake, Utah
  * Interactivity: 18+ Gate, Mobile Navigation, Lightbox with Swipe Gestures,
  * Rate Pre-Selection, Exclusive FAQ Accordion, Screening Switcher & Web3Forms.
