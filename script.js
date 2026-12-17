@@ -403,32 +403,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const formData = new FormData(form);
     const payload = Object.fromEntries(formData);
-    const accessKey = String(payload.access_key || '').trim();
 
     let delivered = false;
     let errorDetail = '';
 
-    if (!accessKey || accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-      errorDetail = 'Web3Forms access key is not configured yet. Please add your Web3Forms key for bookemilyfoxx@proton.me in .env.local or index.html, or email bookemilyfoxx@proton.me directly.';
-    } else {
-      try {
-        const response = await fetch(form.action, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-        const data = await response.json().catch(() => ({}));
-        if (response.ok && data.success) {
-          delivered = true;
-        } else {
-          errorDetail = data.message || 'Unable to submit right now. Please email bookemilyfoxx@proton.me directly.';
-        }
-      } catch {
-        errorDetail = 'Network error while transmitting reservation. Please email bookemilyfoxx@proton.me directly.';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json'
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json().catch(() => ({}));
+      if (response.ok && (data.success === 'true' || data.success === true)) {
+        delivered = true;
+      } else {
+        errorDetail = data.message || 'Unable to submit right now. Please email bookemilyfoxx@proton.me directly.';
       }
+    } catch {
+      errorDetail = 'Network error while transmitting reservation. Please email bookemilyfoxx@proton.me directly.';
     }
 
     if (!delivered) {
