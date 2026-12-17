@@ -402,19 +402,21 @@ document.addEventListener('DOMContentLoaded', () => {
     status.innerHTML = '';
 
     const formData = new FormData(form);
-    const payload = Object.fromEntries(formData);
 
     let delivered = false;
     let errorDetail = '';
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 12000);
 
     try {
       const response = await fetch(form.action, {
         method: 'POST',
         headers: {
-          'Content-Type': 'application/json',
           Accept: 'application/json'
         },
-        body: JSON.stringify(payload)
+        body: formData,
+        signal: controller.signal
       });
       const data = await response.json().catch(() => ({}));
       if (response.ok && (data.success === 'true' || data.success === true)) {
@@ -422,8 +424,12 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         errorDetail = data.message || 'Unable to submit right now. Please email bookemilyfoxx@proton.me directly.';
       }
-    } catch {
-      errorDetail = 'Network error while transmitting reservation. Please email bookemilyfoxx@proton.me directly.';
+    } catch (err) {
+      errorDetail = err && err.name === 'AbortError'
+        ? 'The reservation server took too long to respond. Please try again or email bookemilyfoxx@proton.me directly.'
+        : 'Network error while transmitting reservation. Please email bookemilyfoxx@proton.me directly.';
+    } finally {
+      clearTimeout(timeoutId);
     }
 
     if (!delivered) {
